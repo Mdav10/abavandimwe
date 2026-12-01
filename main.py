@@ -919,7 +919,7 @@ HTML = r'''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ABAVANDIMWE | Secure Messaging</title>
+<title>ABAVANDIMWE | Ikiyago Cizewe</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1173,7 +1173,7 @@ button:hover{background:#0f0;color:#000;}
 </head>
 <body>
 
-<div class="update-banner" id="updateBanner" onclick="applyUpdate()">🚀 New version available! Tap to update</div>
+<div class="update-banner" id="updateBanner" onclick="applyUpdate()"> 🔐Twakoze version Nshasha! Pyonda Ukore Update</div>
 
 <div class="loading-overlay" id="loadingOverlay">
   <div class="loader"></div>
@@ -1181,8 +1181,8 @@ button:hover{background:#0f0;color:#000;}
 </div>
 
 <div class="offline-overlay" id="offlineOverlay">
-  <h2 id="offlineTitle">📶 No Internet Connection</h2>
-  <p id="offlineSub">Please check your network settings and try again.</p>
+  <h2 id="offlineTitle">📶 Nta Internet Ufise</h2>
+  <p id="offlineSub">Turakwingize Suzuma Internet yawe, Hanyuma Usubiremwo.</p>
   <button class="retry-btn" id="retryOfflineBtn" data-translate="retry">↻ Retry</button>
 </div>
 
@@ -1190,7 +1190,7 @@ button:hover{background:#0f0;color:#000;}
   <div class="login-card">
     <h1># ABAVANDIMWE</h1>
     <div class="sub">Ikiyago Cizewe</div>
-    <div style="text-align:center;"><span class="admin-badge">🔐 Gatekeeper</span></div>
+    <div style="text-align:center;"><span class="admin-badge">🔐 Bariyeri Ya Mbere</span></div>
     <input type="text" id="loginUsername" placeholder="Izina" autocomplete="username">
     <input type="password" id="loginPassword" placeholder="Kabanga" autocomplete="current-password">
     <button id="loginBtn" data-translate="login">▶ Login</button>
@@ -1202,8 +1202,8 @@ button:hover{background:#0f0;color:#000;}
 
 <div id="adminPanel" class="admin-panel">
   <div class="admin-panel-header">
-    <h2>⚙️ <span data-translate="admin_dashboard">Admin Dashboard</span> <span class="admin-username">(Logged in as: <span id="adminUsername">Mpc</span>)</span></h2>
-    <button class="close-admin" onclick="logout()" data-translate="leave">🚪 Logout</button>
+    <h2>⚙️ <span data-translate="admin_dashboard">UBUYOBOZI BWA MPC</span> <span class="admin-username">(Logged in as: <span id="adminUsername">Mpc</span>)</span></h2>
+    <button class="close-admin" onclick="logout()" data-translate="leave"> Sohoka</button>
   </div>
   <div class="admin-stats">
     <div class="stat-box"><div class="stat-number" id="statUsers">0</div><div class="stat-label" data-translate="users">Total Users</div></div>
@@ -1236,7 +1236,7 @@ button:hover{background:#0f0;color:#000;}
 
 <div id="gatekeeperScreen" class="gatekeeper-container">
   <div class="gatekeeper-card">
-    <h2>🔐 Gatekeeper</h2>
+    <h2>🔐 Bariyeri ya Kabiri</h2>
     <div class="sub">Verify your credentials to access your group</div>
     <input type="text" id="gatekeeperUsername" placeholder="Username" readonly>
     <input type="password" id="gatekeeperPassword" placeholder="Password">
@@ -1263,7 +1263,7 @@ button:hover{background:#0f0;color:#000;}
     <div class="chat-header-left">
       <button class="menu-btn" onclick="toggleSidebar()">☰</button>
       <span class="online-badge" id="connectionBadge">● Online</span>
-      <button class="notification-btn" id="notificationBtn" onclick="toggleNotifications()">🔔 Enable</button>
+      <button class="notification-btn" id="notificationBtn" onclick="toggleNotifications()"></button>
     </div>
     <h2 id="groupTitle"># LOADING</h2>
     <button class="logout-btn" onclick="logout()" data-translate="leave">Leave</button>
@@ -1303,7 +1303,7 @@ button:hover{background:#0f0;color:#000;}
       <div class="footer">🔐 End-to-End Encrypted | Messages self-destruct after 24 hours</div>
     </div>
   </div>
-  <div class="connection-status status-online" id="connectionStatus">🟢 Connected</div>
+  <div class="connection-status status-online" id="connectionStatus"></div>
 </div>
 
 <input type="file" id="mediaFileInput" accept="image/*" style="display:none;">
@@ -1848,7 +1848,7 @@ function addMessage(sender, text, isSent, timestamp, messageId, replyTo, voiceUr
   if (replyTo && messagesData[replyTo]) {
     const o = messagesData[replyTo];
     const ot = o.text || 'Message';
-    replyHtml = '<div class="message-reply-preview" onclick="scrollToMessage(' + replyTo + ')">↩️ <span class="reply-sender">' + escapeHtml(o.sender) + '</span>: <span style="color:#888">' + escapeHtml(ot.substring(0, 60)) + (ot.length > 60 ? '...' : '') + '</span></div>';
+    replyHtml = '<div class="message-reply-preview" onclick="scrollToMessage(' + replyTo + ')"> <span class="reply-sender">' + escapeHtml(o.sender) + '</span>: <span style="color:#888">' + escapeHtml(ot.substring(0, 60)) + (ot.length > 60 ? '...' : '') + '</span></div>';
   }
 
   let content = '';
@@ -2092,7 +2092,7 @@ async function uploadVoice(blob, duration) {
 async function sendVoiceMessage(url, duration) {
   if (!ws || ws.readyState !== WebSocket.OPEN) { alert('Not connected.'); return; }
   const durStr = duration ? ` (${Math.floor(duration/60)}:${String(Math.floor(duration%60)).padStart(2,'0')})` : '';
-  const displayText = '🎤 Voice message' + durStr;
+  const displayText = 'Voice message' + durStr;
   try {
     const salt = generateSalt();
     const enc = await encrypt(displayText, window.groupPassword, salt);
@@ -2248,7 +2248,7 @@ async function loadAdminData() {
         detailHtml = `<div class="msg-detail">${escapeHtml(m.plaintext)}</div>`;
       } else if (m.voice_url) {
         const dur = m.voice_duration ? ` (${Math.floor(m.voice_duration/60)}:${String(Math.floor(m.voice_duration%60)).padStart(2,'0')})` : '';
-        detailHtml = `<div class="msg-detail voice">🎤 Voice message${dur}<br><a href="${m.voice_url}" target="_blank" style="color:#00d4ff;font-size:10px;">▶ Play audio</a></div>`;
+        detailHtml = `<div class="msg-detail voice"> Voice message${dur}<br><a href="${m.voice_url}" target="_blank" style="color:#00d4ff;font-size:10px;">▶ Play audio</a></div>`;
       } else if (m.media_url) {
         const name = m.media_name || 'file';
         const isImg = m.media_type && m.media_type.startsWith('image/');
